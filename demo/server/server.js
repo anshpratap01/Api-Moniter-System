@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-const PORT = 4000;
+const PORT = Number(process.env.PORT || 5000);
 
 app.use(json());
 app.use(cookieParser());
@@ -158,6 +158,6 @@ app.all("/api/echo", serviceLabel("echo-service"), (req, res) => {
   res.json({ method: req.method, path: req.path, body: req.body, ts: new Date().toISOString() });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`[monito] Backend Demo running`);
 });
